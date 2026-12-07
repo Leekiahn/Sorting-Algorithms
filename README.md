@@ -22,12 +22,14 @@ C#으로 구현한 정렬 알고리즘 모음입니다.
 
 모든 알고리즘은 `ISortAlgorithm` 인터페이스의 `Sort` 메서드를 구현합니다. 원소는 `SortingItem.Value`를 기준으로 오름차순 정렬됩니다.
 
-```csharp
-public interface ISortAlgorithm
-{
-    SortingItem[] Sort(SortingItem[] items);
-}
-```
+### Public API
+
+| 항목 | 내용 |
+| --- | --- |
+| 메서드 | `SortingItem[] Sort(SortingItem[] items)` |
+| 매개변수 | `items`: 정렬할 배열 |
+| 반환값 | 정렬된 배열 |
+| 원본 변경 | 병합 정렬: `items`를 그대로 두고 **새 배열**을 반환<br>그 외: `items`를 직접 정렬하고 **같은 인스턴스**를 반환 |
 
 ### Main: 알고리즘마다 같은 데이터의 복사본 전달
 
