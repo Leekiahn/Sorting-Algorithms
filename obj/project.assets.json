@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Phikozz\\Study\\SortingAlgorithms\\SortingAlgorithms.csproj",
+      "projectUniqueName": "D:\\Phikozz\\Study\\SortingAlgorithms\\Sorting-Algorithms\\SortingAlgorithms.csproj",
       "projectName": "SortingAlgorithms",
-      "projectPath": "D:\\Phikozz\\Study\\SortingAlgorithms\\SortingAlgorithms.csproj",
+      "projectPath": "D:\\Phikozz\\Study\\SortingAlgorithms\\Sorting-Algorithms\\SortingAlgorithms.csproj",
       "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "D:\\Phikozz\\Study\\SortingAlgorithms\\obj\\",
+      "outputPath": "D:\\Phikozz\\Study\\SortingAlgorithms\\Sorting-Algorithms\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
