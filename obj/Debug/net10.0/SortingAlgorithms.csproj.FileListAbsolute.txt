@@ -1,0 +1,14 @@
+d:\Phikozz\Study\SortingAlgorithms\bin\Debug\net10.0\SortingAlgorithms.exe
+d:\Phikozz\Study\SortingAlgorithms\bin\Debug\net10.0\SortingAlgorithms.deps.json
+d:\Phikozz\Study\SortingAlgorithms\bin\Debug\net10.0\SortingAlgorithms.runtimeconfig.json
+d:\Phikozz\Study\SortingAlgorithms\bin\Debug\net10.0\SortingAlgorithms.dll
+d:\Phikozz\Study\SortingAlgorithms\bin\Debug\net10.0\SortingAlgorithms.pdb
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\SortingAlgorithms.GeneratedMSBuildEditorConfig.editorconfig
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\SortingAlgorithms.AssemblyInfoInputs.cache
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\SortingAlgorithms.AssemblyInfo.cs
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\SortingAlgorithms.csproj.CoreCompileInputs.cache
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\SortingAlgorithms.dll
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\refint\SortingAlgorithms.dll
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\SortingAlgorithms.pdb
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\SortingAlgorithms.genruntimeconfig.cache
+d:\Phikozz\Study\SortingAlgorithms\obj\Debug\net10.0\ref\SortingAlgorithms.dll
