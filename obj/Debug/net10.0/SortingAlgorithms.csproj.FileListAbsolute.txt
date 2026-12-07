@@ -27,3 +27,8 @@ D:\Phikozz\Study\SortingAlgorithms\Sorting-Algorithms\obj\Debug\net10.0\refint\S
 D:\Phikozz\Study\SortingAlgorithms\Sorting-Algorithms\obj\Debug\net10.0\SortingAlgorithms.pdb
 D:\Phikozz\Study\SortingAlgorithms\Sorting-Algorithms\obj\Debug\net10.0\SortingAlgorithms.genruntimeconfig.cache
 D:\Phikozz\Study\SortingAlgorithms\Sorting-Algorithms\obj\Debug\net10.0\ref\SortingAlgorithms.dll
+C:\Users\user\AppData\Local\Temp\claude\s\663851088307\scratchpad\appout\SortingAlgorithms.exe
+C:\Users\user\AppData\Local\Temp\claude\s\663851088307\scratchpad\appout\SortingAlgorithms.deps.json
+C:\Users\user\AppData\Local\Temp\claude\s\663851088307\scratchpad\appout\SortingAlgorithms.runtimeconfig.json
+C:\Users\user\AppData\Local\Temp\claude\s\663851088307\scratchpad\appout\SortingAlgorithms.dll
+C:\Users\user\AppData\Local\Temp\claude\s\663851088307\scratchpad\appout\SortingAlgorithms.pdb

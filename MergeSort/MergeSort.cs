@@ -5,7 +5,9 @@ namespace SortingAlgorithms
         public SortingItem[] Sort(SortingItem[] items)
         {
             if (items.Length <= 1)
+            {
                 return items;
+            }
 
             return MergeSortRecursive(items);
         }
@@ -13,7 +15,9 @@ namespace SortingAlgorithms
         private SortingItem[] MergeSortRecursive(SortingItem[] items)
         {
             if (items.Length <= 1)
+            {
                 return items;
+            }
 
             int mid = items.Length / 2;
             var left = new SortingItem[mid];
