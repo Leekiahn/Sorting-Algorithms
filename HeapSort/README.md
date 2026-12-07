@@ -23,9 +23,14 @@ public class HeapSort : ISortAlgorithm
 | 반환값 | 정렬된 배열. **`items`와 같은 인스턴스** |
 | 원본 변경 | ✅ `items`를 직접 정렬한다 (in-place) |
 
+`Program.cs`에서는 다음과 같이 사용한다.
+
 ```csharp
-ISortAlgorithm sortAlgorithm = new HeapSort();
-sortAlgorithm.Sort(items); // items 자체가 오름차순으로 정렬됨
+// Main: 원본 데이터의 복사본을 넘긴다
+RunSortTest("힙 정렬", new HeapSort(), originalItems.ToArray());
+
+// RunSortTest 내부
+var sortedItems = sortAlgorithm.Sort(items); // sortedItems와 items는 같은 배열이고, 오름차순으로 정렬됨
 ```
 
 ## 복잡도
@@ -42,17 +47,14 @@ sortAlgorithm.Sort(items); // items 자체가 오름차순으로 정렬됨
 
 ## 소요 시간 (난수 1000개)
 
-| 입력 | 평균 | 중앙값 |
-| --- | --- | --- |
-| 난수 | **0.118 ms** | 0.117 ms |
-| 이미 정렬됨 | - | 0.048 ms |
-| 역순 | - | 0.041 ms |
+`RunSortTest` 소요 시간: **0.313 ms** (6개 중 2위)
 
-- 난수 입력에서는 병합 정렬과 비슷하다. 퀵 정렬보다는 조금 느리다. 부모와 자식이 메모리상에서 멀리 떨어져 있어서 캐시 효율이 낮기 때문이다.
-- 정렬된 입력이나 역순 입력에서도 느려지지 않는다.
+- 병합 정렬(0.415 ms)보다 빠르다. 추가 배열을 만들지 않고 제자리에서 정렬하기 때문이다.
+- 퀵 정렬(0.245 ms)보다는 조금 느리다. 부모와 자식이 메모리상에서 멀리 떨어져 있어서 캐시 효율이 낮기 때문이다.
+- 입력 상태와 상관없이 O(n log n)이라서 정렬된 입력이나 역순 입력에서도 느려지지 않는다.
 
-> 측정 환경: .NET 10, Release 빌드, 값 범위 0~9999, 고정 시드 난수. 워밍업 50회 후 500회 평균.
-> `Program.cs`는 Debug 빌드로 한 번만 측정하고 JIT 시간도 포함되므로 이보다 크게 나온다.
+> `Program.cs`를 한 번 실행한 결과다. 0~9999 범위의 같은 난수 데이터를 6개 알고리즘에 똑같이 넣었다.
+> `Sort` 호출 한 번의 시간만 재고 첫 호출의 JIT 컴파일 시간도 포함되므로, 값은 실행할 때마다 달라진다. 전체 비교는 [루트 README](../README.md#실행-결과)에 있다.
 
 ## 정렬 과정
 

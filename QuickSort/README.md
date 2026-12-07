@@ -20,9 +20,14 @@ public class QuickSort : ISortAlgorithm
 | 반환값 | 정렬된 배열. **`items`와 같은 인스턴스** |
 | 원본 변경 | ✅ `items`를 직접 정렬한다 (in-place) |
 
+`Program.cs`에서는 다음과 같이 사용한다.
+
 ```csharp
-ISortAlgorithm sortAlgorithm = new QuickSort();
-sortAlgorithm.Sort(items); // items 자체가 오름차순으로 정렬됨
+// Main: 원본 데이터의 복사본을 넘긴다
+RunSortTest("퀵 정렬", new QuickSort(), originalItems.ToArray());
+
+// RunSortTest 내부
+var sortedItems = sortAlgorithm.Sort(items); // sortedItems와 items는 같은 배열이고, 오름차순으로 정렬됨
 ```
 
 ## 복잡도
@@ -43,17 +48,13 @@ sortAlgorithm.Sort(items); // items 자체가 오름차순으로 정렬됨
 
 ## 소요 시간 (난수 1000개)
 
-| 입력 | 평균 | 중앙값 |
-| --- | --- | --- |
-| 난수 | **0.091 ms** | 0.089 ms |
-| 이미 정렬됨 | - | ⚠️ **3.545 ms** |
-| 역순 | - | ⚠️ 0.436 ms |
+`RunSortTest` 소요 시간: **0.245 ms** (6개 중 1위)
 
-- 난수 입력에서는 6개 알고리즘 중 가장 빠르다.
-- 하지만 **이미 정렬된 입력에서는 약 40배 느려져서 버블 정렬보다도 느리다.** 위에서 말한 최악의 경우가 실제로 나타난 것이다.
+- 난수 입력에서는 6개 알고리즘 중 가장 빠르다. 추가 배열 없이 제자리에서 분할하고, 연속된 메모리를 앞에서부터 훑기 때문에 캐시 효율도 좋다.
+- ⚠️ 하지만 `Program.cs`는 난수 입력만 측정한다. **이미 정렬된 입력이나 역순 입력**에서는 위의 최악의 경우(O(n²))가 되어 크게 느려진다.
 
-> 측정 환경: .NET 10, Release 빌드, 값 범위 0~9999, 고정 시드 난수. 워밍업 50회 후 500회 평균.
-> `Program.cs`는 Debug 빌드로 한 번만 측정하고 JIT 시간도 포함되므로 이보다 크게 나온다.
+> `Program.cs`를 한 번 실행한 결과다. 0~9999 범위의 같은 난수 데이터를 6개 알고리즘에 똑같이 넣었다.
+> `Sort` 호출 한 번의 시간만 재고 첫 호출의 JIT 컴파일 시간도 포함되므로, 값은 실행할 때마다 달라진다. 전체 비교는 [루트 README](../README.md#실행-결과)에 있다.
 
 ## 정렬 과정
 

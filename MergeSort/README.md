@@ -19,10 +19,16 @@ public class MergeSort : ISortAlgorithm
 | 원본 변경 | ❌ `items`는 수정하지 않는다 |
 
 > ⚠️ 다른 알고리즘과 달리 **반환값을 받아서 써야 한다.**
+> 그래서 `RunSortTest`는 모든 알고리즘의 결과를 `Sort`의 반환값으로 확인한다.
+
+`Program.cs`에서는 다음과 같이 사용한다.
 
 ```csharp
-ISortAlgorithm sortAlgorithm = new MergeSort();
-var sortedItems = sortAlgorithm.Sort(items); // sortedItems: 정렬됨, items: 원래 순서 그대로
+// Main: 원본 데이터의 복사본을 넘긴다
+RunSortTest("병합 정렬", new MergeSort(), originalItems.ToArray());
+
+// RunSortTest 내부
+var sortedItems = sortAlgorithm.Sort(items); // sortedItems: 정렬된 새 배열, items: 원래 순서 그대로
 ```
 
 ## 복잡도
@@ -39,16 +45,13 @@ var sortedItems = sortAlgorithm.Sort(items); // sortedItems: 정렬됨, items: �
 
 ## 소요 시간 (난수 1000개)
 
-| 입력 | 평균 | 중앙값 |
-| --- | --- | --- |
-| 난수 | **0.117 ms** | 0.114 ms |
-| 이미 정렬됨 | - | 0.036 ms |
-| 역순 | - | 0.035 ms |
+`RunSortTest` 소요 시간: **0.415 ms** (6개 중 3위)
 
-- 정렬된 입력이나 역순 입력에서도 느려지지 않는다. 오히려 더 빠르다. 병합할 때 한쪽 배열에서만 계속 꺼내게 되어 CPU 분기 예측이 잘 맞기 때문이다.
+- O(n log n) 정렬 3개 중에서는 가장 느리다. 재귀할 때마다 `new SortingItem[]`로 배열을 새로 만들어서 할당과 복사 비용이 들기 때문이다.
+- 입력 상태와 상관없이 항상 반으로 나누므로, 정렬된 입력이나 역순 입력에서도 느려지지 않는다.
 
-> 측정 환경: .NET 10, Release 빌드, 값 범위 0~9999, 고정 시드 난수. 워밍업 50회 후 500회 평균.
-> `Program.cs`는 Debug 빌드로 한 번만 측정하고 JIT 시간도 포함되므로 이보다 크게 나온다.
+> `Program.cs`를 한 번 실행한 결과다. 0~9999 범위의 같은 난수 데이터를 6개 알고리즘에 똑같이 넣었다.
+> `Sort` 호출 한 번의 시간만 재고 첫 호출의 JIT 컴파일 시간도 포함되므로, 값은 실행할 때마다 달라진다. 전체 비교는 [루트 README](../README.md#실행-결과)에 있다.
 
 ## 정렬 과정
 

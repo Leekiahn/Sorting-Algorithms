@@ -18,9 +18,14 @@ public class BubbleSort : ISortAlgorithm
 | 반환값 | 정렬된 배열. **`items`와 같은 인스턴스** |
 | 원본 변경 | ✅ `items`를 직접 정렬한다 (in-place) |
 
+`Program.cs`에서는 다음과 같이 사용한다.
+
 ```csharp
-ISortAlgorithm sortAlgorithm = new BubbleSort();
-sortAlgorithm.Sort(items); // items 자체가 오름차순으로 정렬됨
+// Main: 원본 데이터의 복사본을 넘긴다
+RunSortTest("버블 정렬", new BubbleSort(), originalItems.ToArray());
+
+// RunSortTest 내부
+var sortedItems = sortAlgorithm.Sort(items); // sortedItems와 items는 같은 배열이고, 오름차순으로 정렬됨
 ```
 
 ## 복잡도
@@ -35,17 +40,13 @@ sortAlgorithm.Sort(items); // items 자체가 오름차순으로 정렬됨
 
 ## 소요 시간 (난수 1000개)
 
-| 입력 | 평균 | 중앙값 |
-| --- | --- | --- |
-| 난수 | **0.595 ms** | 0.591 ms |
-| 이미 정렬됨 | - | 0.182 ms |
-| 역순 | - | 0.789 ms |
+`RunSortTest` 소요 시간: **2.677 ms** (6개 중 6위)
 
-- 6개 알고리즘 중 가장 느리다. 비교 횟수도 가장 많고, 순서가 틀릴 때마다 바로 교환하기 때문이다.
-- 이미 정렬된 입력이 빠른 이유는 비교 횟수가 줄어서가 아니라 교환이 0번이기 때문이다.
+- 6개 알고리즘 중 가장 느리다. 비교 횟수가 n(n-1)/2로 가장 많고, 순서가 틀릴 때마다 바로 교환하기 때문이다.
+- 이미 정렬된 입력이면 교환이 0번이 되어 빨라진다. 하지만 조기 종료가 없어서 비교 횟수는 그대로 n(n-1)/2번이다.
 
-> 측정 환경: .NET 10, Release 빌드, 값 범위 0~9999, 고정 시드 난수. 워밍업 50회 후 500회 평균.
-> `Program.cs`는 Debug 빌드로 한 번만 측정하고 JIT 시간도 포함되므로 이보다 크게 나온다.
+> `Program.cs`를 한 번 실행한 결과다. 0~9999 범위의 같은 난수 데이터를 6개 알고리즘에 똑같이 넣었다.
+> `Sort` 호출 한 번의 시간만 재고 첫 호출의 JIT 컴파일 시간도 포함되므로, 값은 실행할 때마다 달라진다. 전체 비교는 [루트 README](../README.md#실행-결과)에 있다.
 
 ## 정렬 과정
 
