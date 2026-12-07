@@ -14,7 +14,8 @@ C#으로 구현한 정렬 알고리즘 모음입니다.
 | [병합 정렬](./MergeSort/README.md) | O(n log n) | O(n log n) | O(n) | 예 | 변경하지 않음 |
 | [힙 정렬](./HeapSort/README.md) | O(n log n) | O(n log n) | O(1)* | 아니요 | 변경 |
 
-> 힙 정렬 구현의 힙 조정은 재귀 방식이므로 호출 스택에 O(log n)의 공간을 사용합니다. 표의 추가 공간은 배열 공간 기준입니다.
+> 힙 정렬 구현의 힙 조정은 재귀 방식이므로 호출 스택에 O(log n)의 공간을 사용합니다.
+> 표의 추가 공간은 배열 공간 기준입니다.
 
 각 알고리즘의 원리, 복잡도, 동작 예시는 알고리즘별 README에서 확인할 수 있습니다.
 
@@ -31,7 +32,8 @@ public interface ISortAlgorithm
 
 ### Main: 알고리즘마다 같은 데이터의 복사본 전달
 
-`Main`은 0 이상 10,000 미만의 난수로 `SortingItem` 1,000개를 만들고, 정렬 알고리즘마다 원본 배열의 복사본(`ToArray()`)을 `RunSortTest`에 전달합니다. 따라서 각 알고리즘은 같은 데이터로 독립적으로 비교됩니다.
+`Main`은 0 이상 10,000 미만의 난수로 `SortingItem` 1,000개를 만들고, 정렬 알고리즘마다 원본 배열의 복사본(`ToArray()`)을 `RunSortTest`에 전달합니다.    
+따라서 각 알고리즘은 같은 데이터로 독립적으로 비교됩니다.
 
 ```csharp
 static void Main(string[] args)
@@ -49,7 +51,8 @@ static void Main(string[] args)
 
 ### RunSortTest: 정렬 실행 및 결과 확인
 
-`RunSortTest`는 알고리즘을 `ISortAlgorithm`으로 받아서 `Sort`를 호출합니다. 정렬 전후 배열의 처음과 마지막 10개 값을 출력하고, 결과 원소 개수, 오름차순 정렬 여부, 정렬 호출 시간을 표시합니다.
+`RunSortTest`는 알고리즘을 `ISortAlgorithm`으로 받아서 `Sort`를 호출합니다.    
+정렬 전후 배열의 처음과 마지막 10개 값을 출력하고, 결과 원소 개수, 오름차순 정렬 여부, 정렬 호출 시간을 표시합니다.
 
 ```csharp
 private static void RunSortTest(string displayName, ISortAlgorithm sortAlgorithm, SortingItem[] items)
@@ -70,7 +73,8 @@ private static void RunSortTest(string displayName, ISortAlgorithm sortAlgorithm
 }
 ```
 
-병합 정렬은 정렬된 새 배열을 반환하고, 그 외 구현은 입력 배열을 직접 정렬합니다. `RunSortTest`는 결과를 항상 `Sort`의 반환값(`sortedItems`)으로 확인하므로, 두 방식을 같은 코드로 검증할 수 있습니다.
+병합 정렬은 정렬된 새 배열을 반환하고, 그 외 구현은 입력 배열을 직접 정렬합니다.    
+`RunSortTest`는 결과를 항상 `Sort`의 반환값(`sortedItems`)으로 확인하므로, 두 방식을 같은 코드로 검증할 수 있습니다.
 
 ### 실행 결과
 
@@ -85,7 +89,8 @@ private static void RunSortTest(string displayName, ISortAlgorithm sortAlgorithm
 소요 시간: 2.677 ms
 ```
 
-같은 실행에서 여섯 알고리즘의 소요 시간을 빠른 순으로 정리하면 다음과 같습니다. 여섯 알고리즘 모두 `정렬 확인: 성공`입니다.
+같은 실행에서 여섯 알고리즘의 소요 시간을 빠른 순으로 정리하면 다음과 같습니다.    
+여섯 알고리즘 모두 `정렬 확인: 성공`입니다.
 
 | 순위 | 알고리즘 | 소요 시간 |
 | --- | --- | --- |
@@ -96,7 +101,8 @@ private static void RunSortTest(string displayName, ISortAlgorithm sortAlgorithm
 | 5 | [선택 정렬](./SelectionSort/README.md) | 1.373 ms |
 | 6 | [버블 정렬](./BubbleSort/README.md) | 2.677 ms |
 
-> `Program.cs`를 한 번 실행한 결과입니다. `RunSortTest`는 `Sort` 호출 한 번의 시간만 재고, 그 시간에는 첫 호출의 JIT 컴파일 시간도 들어갑니다. 따라서 값과 순위는 실행할 때마다 조금씩 달라질 수 있습니다.
+> `Program.cs`를 한 번 실행한 결과입니다. `RunSortTest`는 `Sort` 호출 한 번의 시간만 재고, 그 시간에는 첫 호출의 JIT 컴파일 시간도 들어갑니다.
+> 따라서 값과 순위는 실행할 때마다 조금씩 달라질 수 있습니다.
 
 ### 새 알고리즘 추가
 
